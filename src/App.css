@@ -1,0 +1,948 @@
+/* ========================================
+   GLASS & NEUMORPHISM - Soft Glass Theme
+   ======================================== */
+
+/* Import Inter Font from Google CDN */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Light Variant Colors - More Subtle */
+  --bg-light: #F8F9FA;
+  --bg-gradient-light: linear-gradient(135deg, #F0F4F8 0%, #F5F7FA 50%, #F8FAFB 100%);
+  --surface-light: rgba(255, 255, 255, 0.4);
+  --surface-hover-light: rgba(255, 255, 255, 0.6);
+  --border-light: rgba(200, 205, 210, 0.25);
+  --text-light: #1F2937;
+  --text-secondary-light: #4B5563;
+  --text-muted-light: #6B7280;
+  
+  /* Dark Variant Colors - Less Blue, More Neutral */
+  --bg-dark: #1A1D23;
+  --bg-gradient-dark: linear-gradient(135deg, #1A1D23 0%, #24272F 50%, #1E2128 100%);
+  --surface-dark: rgba(255, 255, 255, 0.04);
+  --surface-hover-dark: rgba(255, 255, 255, 0.08);
+  --border-dark: rgba(255, 255, 255, 0.08);
+  --text-dark: #E5E7EB;
+  --text-secondary-dark: #D1D5DB;
+  --text-muted-dark: #9CA3AF;
+  
+  /* Accent Colors - More Muted */
+  --accent-lavender: #7C3AED;
+  --accent-cyan: #06B6D4;
+  --accent-pink: #EC4899;
+  --accent-emerald: #10B981;
+  
+  /* Glass Effects */
+  --glass-blur: blur(10px);
+  --glass-blur-strong: blur(16px);
+  
+  /* Neumorphic Shadows - Very Subtle */
+  --shadow-neomorph-light: 
+    4px 4px 10px rgba(163, 177, 198, 0.08),
+    -4px -4px 10px rgba(255, 255, 255, 0.5);
+  --shadow-neomorph-inset-light: 
+    inset 2px 2px 4px rgba(163, 177, 198, 0.06),
+    inset -2px -2px 4px rgba(255, 255, 255, 0.3);
+  --shadow-neomorph-dark: 
+    4px 4px 10px rgba(0, 0, 0, 0.4),
+    -4px -4px 10px rgba(255, 255, 255, 0.01);
+  --shadow-glass: 0 6px 24px rgba(0, 0, 0, 0.04);
+  --shadow-soft: 0 2px 6px rgba(0, 0, 0, 0.03);
+  
+  /* Transitions - Smooth */
+  --transition-glass: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-elevation: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg-light);
+  background-image: var(--bg-gradient-light);
+  background-attachment: fixed;
+  color: var(--text-light);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Dark Variant */
+body.theme-dark {
+  background: var(--bg-dark);
+  background-image: var(--bg-gradient-dark);
+  color: var(--text-dark);
+}
+
+.app {
+  min-height: 100vh;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ========================================
+   THEME TOGGLE
+   ======================================== */
+
+.theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 999;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--surface-light);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-neomorph-light);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+  transition: all var(--transition-glass);
+}
+
+body.theme-dark .theme-toggle {
+  background: var(--surface-dark);
+  border: 1px solid var(--border-dark);
+  box-shadow: var(--shadow-neomorph-dark);
+  color: var(--text-dark);
+}
+
+.theme-toggle:hover {
+  transform: scale(1.05);
+  background: var(--surface-hover-light);
+}
+
+body.theme-dark .theme-toggle:hover {
+  background: var(--surface-hover-dark);
+}
+
+/* Fallback for browsers without backdrop-filter support */
+@supports not (backdrop-filter: blur()) {
+  .theme-toggle {
+    background: rgba(255, 255, 255, 0.9);
+  }
+  body.theme-dark .theme-toggle {
+    background: rgba(40, 44, 52, 0.9);
+  }
+}
+
+/* ========================================
+   CALENDAR CONTAINER - Fits Screen
+   ======================================== */
+
+.calendar-container {
+  max-width: 100%;
+  width: 100%;
+  max-height: 95vh;
+  margin: 0 auto;
+  background: var(--surface-light);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  box-shadow: var(--shadow-neomorph-light), var(--shadow-glass);
+  overflow: hidden;
+  transition: all var(--transition-glass);
+  display: flex;
+  flex-direction: column;
+}
+
+body.theme-dark .calendar-container {
+  background: var(--surface-dark);
+  border: 1px solid var(--border-dark);
+  box-shadow: var(--shadow-neomorph-dark), var(--shadow-glass);
+}
+
+/* Fallback for browsers without backdrop-filter support */
+@supports not (backdrop-filter: blur()) {
+  .calendar-container {
+    background: rgba(255, 255, 255, 0.92);
+  }
+  body.theme-dark .calendar-container {
+    background: rgba(30, 33, 40, 0.92);
+  }
+}
+
+/* ========================================
+   CALENDAR HEADER - Compact
+   ======================================== */
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.75rem;
+  background: var(--surface-light);
+  backdrop-filter: var(--glass-blur-strong);
+  -webkit-backdrop-filter: var(--glass-blur-strong);
+  border-bottom: 1px solid var(--border-light);
+  flex-shrink: 0;
+}
+
+body.theme-dark .calendar-header {
+  background: var(--surface-dark);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+@supports not (backdrop-filter: blur()) {
+  .calendar-header {
+    background: rgba(255, 255, 255, 0.92);
+  }
+  body.theme-dark .calendar-header {
+    background: rgba(30, 33, 40, 0.92);
+  }
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.calendar-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-light);
+  letter-spacing: -0.3px;
+}
+
+body.theme-dark .calendar-title {
+  color: var(--text-dark);
+}
+
+.today-btn {
+  padding: 0.5rem 1rem;
+  background: var(--surface-light);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  color: var(--text-light);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-glass);
+  font-family: 'Inter', sans-serif;
+  box-shadow: var(--shadow-soft);
+}
+
+body.theme-dark .today-btn {
+  background: var(--surface-dark);
+  border: 1px solid var(--border-dark);
+  color: var(--text-dark);
+}
+
+.today-btn:hover {
+  transform: translateY(-1px);
+  background: var(--surface-hover-light);
+  box-shadow: var(--shadow-neomorph-light);
+}
+
+body.theme-dark .today-btn:hover {
+  background: var(--surface-hover-dark);
+  box-shadow: var(--shadow-neomorph-dark);
+}
+
+@supports not (backdrop-filter: blur()) {
+  .today-btn {
+    background: rgba(255, 255, 255, 0.9);
+  }
+  body.theme-dark .today-btn {
+    background: rgba(40, 44, 52, 0.9);
+  }
+}
+
+.header-right {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nav-btn {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-light);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  color: var(--text-secondary-light);
+  cursor: pointer;
+  transition: all var(--transition-glass);
+  box-shadow: var(--shadow-soft);
+}
+
+body.theme-dark .nav-btn {
+  background: var(--surface-dark);
+  border: 1px solid var(--border-dark);
+  color: var(--text-secondary-dark);
+}
+
+.nav-btn:hover {
+  transform: scale(1.03);
+  background: var(--surface-hover-light);
+  color: var(--accent-lavender);
+  box-shadow: var(--shadow-neomorph-light);
+}
+
+body.theme-dark .nav-btn:hover {
+  background: var(--surface-hover-dark);
+  box-shadow: var(--shadow-neomorph-dark);
+}
+
+@supports not (backdrop-filter: blur()) {
+  .nav-btn {
+    background: rgba(255, 255, 255, 0.9);
+  }
+  body.theme-dark .nav-btn {
+    background: rgba(40, 44, 52, 0.9);
+  }
+}
+
+/* ========================================
+   CALENDAR BODY
+   ======================================== */
+
+.calendar-body {
+  display: flex;
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ========================================
+   CALENDAR GRID - Compact & Fits Screen
+   ======================================== */
+
+.calendar-grid {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.weekday-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.weekday-cell {
+  text-align: center;
+  font-weight: 700;
+  font-size: 10px;
+  color: var(--text-muted-light);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 0.5rem;
+  background: var(--surface-light);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  box-shadow: var(--shadow-neomorph-inset-light);
+}
+
+body.theme-dark .weekday-cell {
+  color: var(--text-muted-dark);
+  background: var(--surface-dark);
+  border: 1px solid var(--border-dark);
+}
+
+@supports not (backdrop-filter: blur()) {
+  .weekday-cell {
+    background: rgba(255, 255, 255, 0.85);
+  }
+  body.theme-dark .weekday-cell {
+    background: rgba(40, 44, 52, 0.85);
+  }
+}
+
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+  flex: 1;
+  align-content: start;
+}
+
+/* ========================================
+   DAY CELL - Compact & Subtle
+   ======================================== */
+
+.day-cell {
+  background: var(--surface-light);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  min-height: 100px;
+  padding: 0.75rem;
+  position: relative;
+  transition: all var(--transition-elevation);
+  box-shadow: var(--shadow-neomorph-light);
+}
+
+body.theme-dark .day-cell {
+  background: var(--surface-dark);
+  border: 1px solid var(--border-dark);
+  box-shadow: var(--shadow-neomorph-dark);
+}
+
+@supports not (backdrop-filter: blur()) {
+  .day-cell {
+    background: rgba(255, 255, 255, 0.85);
+  }
+  body.theme-dark .day-cell {
+    background: rgba(40, 44, 52, 0.85);
+  }
+}
+
+.day-cell:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 16px rgba(124, 58, 237, 0.08),
+    var(--shadow-neomorph-light);
+}
+
+body.theme-dark .day-cell:hover {
+  box-shadow: 
+    0 8px 16px rgba(124, 58, 237, 0.12),
+    var(--shadow-neomorph-dark);
+}
+
+.day-cell.other-month {
+  opacity: 0.35;
+}
+
+/* Active Cell - Subtle Highlight */
+.day-cell.today {
+  background: rgba(124, 58, 237, 0.05);
+  border: 2px solid rgba(124, 58, 237, 0.3);
+  box-shadow: 
+    0 0 16px rgba(124, 58, 237, 0.15),
+    var(--shadow-neomorph-light);
+}
+
+body.theme-dark .day-cell.today {
+  background: rgba(124, 58, 237, 0.08);
+  border: 2px solid rgba(124, 58, 237, 0.4);
+  box-shadow: 
+    0 0 20px rgba(124, 58, 237, 0.2),
+    var(--shadow-neomorph-dark);
+}
+
+.day-number {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-light);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+body.theme-dark .day-number {
+  color: var(--text-dark);
+}
+
+.day-cell.today .day-number {
+  color: var(--accent-lavender);
+}
+
+/* ========================================
+   EVENT CHIPS - Compact & Subtle
+   ======================================== */
+
+.day-events {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.event-card {
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all var(--transition-glass);
+  font-size: 11px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--surface-light);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-neomorph-inset-light), var(--shadow-soft);
+}
+
+body.theme-dark .event-card {
+  background: var(--surface-dark);
+  border: 1px solid var(--border-dark);
+}
+
+@supports not (backdrop-filter: blur()) {
+  .event-card {
+    background: rgba(255, 255, 255, 0.8);
+  }
+  body.theme-dark .event-card {
+    background: rgba(40, 44, 52, 0.8);
+  }
+}
+
+/* Hover - Subtle Lift */
+.event-card:hover {
+  transform: translateY(-1px) scale(1.01);
+  background: var(--surface-hover-light);
+  box-shadow: 
+    0 4px 10px rgba(0, 0, 0, 0.06),
+    var(--shadow-neomorph-light);
+}
+
+body.theme-dark .event-card:hover {
+  background: var(--surface-hover-dark);
+  box-shadow: 
+    0 4px 10px rgba(0, 0, 0, 0.2),
+    var(--shadow-neomorph-dark);
+}
+
+.event-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  border-radius: 6px;
+  background: var(--surface-light);
+  border: 1px solid var(--border-light);
+}
+
+body.theme-dark .event-icon {
+  background: var(--surface-dark);
+  border: 1px solid var(--border-dark);
+}
+
+.event-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.event-time {
+  font-weight: 600;
+  font-size: 9px;
+  color: var(--text-muted-light);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 0.15rem;
+}
+
+body.theme-dark .event-time {
+  color: var(--text-muted-dark);
+}
+
+.event-title {
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--text-light);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.theme-dark .event-title {
+  color: var(--text-dark);
+}
+
+/* Event Type Colors - More Subtle */
+.event-card.type-meeting {
+  background: rgba(124, 58, 237, 0.08);
+  border-color: rgba(124, 58, 237, 0.2);
+}
+
+.event-card.type-meeting:hover {
+  background: rgba(124, 58, 237, 0.12);
+}
+
+.event-card.type-task {
+  background: rgba(6, 182, 212, 0.08);
+  border-color: rgba(6, 182, 212, 0.2);
+}
+
+.event-card.type-task:hover {
+  background: rgba(6, 182, 212, 0.12);
+}
+
+.event-card.type-deadline {
+  background: rgba(236, 72, 153, 0.08);
+  border-color: rgba(236, 72, 153, 0.2);
+}
+
+.event-card.type-deadline:hover {
+  background: rgba(236, 72, 153, 0.12);
+}
+
+.event-card.type-focus {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.2);
+}
+
+.event-card.type-focus:hover {
+  background: rgba(16, 185, 129, 0.12);
+}
+
+/* ========================================
+   CONFLICT HANDLING - Subtle Layering
+   ======================================== */
+
+.event-card.event-conflict {
+  position: relative;
+  z-index: 2;
+  margin-left: 0.75rem;
+  box-shadow: 
+    3px 3px 6px rgba(0, 0, 0, 0.05),
+    -2px -2px 4px rgba(255, 255, 255, 0.3);
+}
+
+body.theme-dark .event-card.event-conflict {
+  box-shadow: 
+    3px 3px 6px rgba(0, 0, 0, 0.3),
+    -2px -2px 4px rgba(255, 255, 255, 0.02);
+}
+
+.event-card.event-conflict.depth-1 {
+  z-index: 3;
+  margin-left: 0.4rem;
+}
+
+.event-card.event-conflict.depth-2 {
+  z-index: 4;
+  margin-left: 0;
+}
+
+.event-card.event-conflict:hover {
+  z-index: 20;
+  margin-left: 0;
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* Stacked Count Badge */
+.conflict-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-lavender);
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(124, 58, 237, 0.3);
+}
+
+.more-events {
+  padding: 0.4rem 0.75rem;
+  text-align: center;
+  font-size: 10px;
+  color: var(--accent-lavender);
+  font-weight: 600;
+  background: var(--surface-light);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all var(--transition-glass);
+  box-shadow: var(--shadow-soft);
+}
+
+body.theme-dark .more-events {
+  background: var(--surface-dark);
+}
+
+.more-events:hover {
+  background: rgba(124, 58, 237, 0.1);
+  transform: scale(1.01);
+}
+
+@supports not (backdrop-filter: blur()) {
+  .more-events {
+    background: rgba(255, 255, 255, 0.85);
+  }
+  body.theme-dark .more-events {
+    background: rgba(40, 44, 52, 0.85);
+  }
+}
+
+/* ========================================
+   SIDEBAR - Compact
+   ======================================== */
+
+.sidebar {
+  width: 320px;
+  background: var(--surface-light);
+  backdrop-filter: var(--glass-blur-strong);
+  -webkit-backdrop-filter: var(--glass-blur-strong);
+  border-left: 1px solid var(--border-light);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-neomorph-light);
+  animation: slideIn var(--transition-glass);
+  overflow-y: auto;
+}
+
+body.theme-dark .sidebar {
+  background: var(--surface-dark);
+  border-left: 1px solid var(--border-dark);
+  box-shadow: var(--shadow-neomorph-dark);
+}
+
+@supports not (backdrop-filter: blur()) {
+  .sidebar {
+    background: rgba(255, 255, 255, 0.94);
+  }
+  body.theme-dark .sidebar {
+    background: rgba(30, 33, 40, 0.94);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+body.theme-dark .sidebar-header {
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.sidebar-header h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-light);
+}
+
+body.theme-dark .sidebar-header h2 {
+  color: var(--text-dark);
+}
+
+.close-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-light);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  color: var(--text-secondary-light);
+  cursor: pointer;
+  transition: all var(--transition-glass);
+  box-shadow: var(--shadow-soft);
+}
+
+body.theme-dark .close-btn {
+  background: var(--surface-dark);
+  border: 1px solid var(--border-dark);
+  color: var(--text-secondary-dark);
+}
+
+.close-btn:hover {
+  transform: rotate(90deg) scale(1.08);
+  color: var(--accent-lavender);
+  box-shadow: var(--shadow-neomorph-light);
+}
+
+body.theme-dark .close-btn:hover {
+  box-shadow: var(--shadow-neomorph-dark);
+}
+
+.event-detail-card {
+  border-radius: 12px;
+  padding: 1.25rem;
+  background: var(--surface-light);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-light);
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-neomorph-inset-light);
+}
+
+body.theme-dark .event-detail-card {
+  background: var(--surface-dark);
+  border: 1px solid var(--border-dark);
+}
+
+.event-detail-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-light);
+  margin-bottom: 1rem;
+}
+
+body.theme-dark .event-detail-title {
+  color: var(--text-dark);
+}
+
+.event-detail-row {
+  display: flex;
+  gap: 0.875rem;
+  margin-bottom: 1rem;
+  align-items: flex-start;
+}
+
+.event-detail-label {
+  font-size: 10px;
+  color: var(--text-muted-light);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+body.theme-dark .event-detail-label {
+  color: var(--text-muted-dark);
+}
+
+.event-detail-value {
+  font-size: 14px;
+  color: var(--text-light);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+body.theme-dark .event-detail-value {
+  color: var(--text-dark);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 1200px) {
+  .sidebar {
+    position: fixed;
+    right: 1rem;
+    top: 1rem;
+    height: calc(100vh - 2rem);
+    z-index: 1000;
+  }
+}
+
+@media (max-width: 768px) {
+  .app {
+    padding: 0.75rem;
+  }
+  
+  .calendar-container {
+    border-radius: 16px;
+    max-height: 98vh;
+  }
+  
+  .calendar-header {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+  
+  .calendar-title {
+    font-size: 18px;
+  }
+  
+  .calendar-grid {
+    padding: 0.75rem;
+  }
+  
+  .days-grid {
+    gap: 0.4rem;
+  }
+  
+  .day-cell {
+    min-height: 80px;
+    padding: 0.5rem;
+    border-radius: 10px;
+  }
+  
+  .event-card {
+    padding: 0.4rem 0.6rem;
+    font-size: 10px;
+  }
+  
+  .sidebar {
+    width: 100%;
+    margin-left: 0;
+    margin-top: 1rem;
+    position: static;
+    height: auto;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+
+.event-card:focus,
+.nav-btn:focus,
+.today-btn:focus,
+.close-btn:focus,
+.theme-toggle:focus {
+  outline: 2px solid var(--accent-lavender);
+  outline-offset: 2px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .event-card:hover,
+  .day-cell:hover,
+  .nav-btn:hover,
+  .today-btn:hover {
+    transform: none;
+  }
+}
